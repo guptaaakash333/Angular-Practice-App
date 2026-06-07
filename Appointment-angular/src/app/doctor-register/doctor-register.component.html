@@ -1,0 +1,72 @@
+<div class="container vh-100">
+  <h2>Register Doctor</h2>
+  <div class="row">
+    <div class="col-lg-6">
+        <form (ngSubmit)="submitForm()">
+      <div>
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName" [(ngModel)]="firstName" required>
+      </div>
+      <div>
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName" [(ngModel)]="lastName" required>
+      </div>
+      <div>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" [(ngModel)]="username" required>
+      </div>
+      <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" [(ngModel)]="password" required>
+      </div>
+      <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" [(ngModel)]="email" required>
+      </div>
+      <!-- <div>
+        <label for="mobile">Mobile:</label>
+        <input type="tel" id="mobile" name="mobile" [formControl]="mobileControl">
+        <div *ngIf="mobileControl.invalid && (mobileControl.dirty || mobileControl.touched)">
+          <small class="text-danger" *ngIf="mobileControl.hasError('required')">
+            Mobile number is required.
+          </small>
+          <small class="text-danger" *ngIf="mobileControl.hasError('pattern')">
+            Please enter a 10-digit number.
+          </small>
+        </div>
+      </div> -->
+      <div>
+        <label for="mobile">Mobile:</label>
+        <input type="tel" type="number" id="mobile" name="mobile" [(ngModel)]="mobile" required>
+      </div>
+      <div>
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address" [(ngModel)]="address" required>
+      </div>
+      <div>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" [(ngModel)]="dob" required>
+      </div>
+      <div>
+        <label for="fees">Fees:</label>
+        <input type="number" id="fees" name="fees" [(ngModel)]="fees" required>
+      </div>
+      <div>
+        <label for="hospital">Hospital:</label>
+        <select id="hospital" name="hospitalId" [(ngModel)]="hospitalId" required>
+          <option *ngFor="let hospital of hospitals" [value]="hospital.id">{{ hospital.name }}</option>
+        </select>
+      </div>
+      <div>
+        <label for="department">Department:</label>
+        <select id="department" name="departmentId" [(ngModel)]="departmentId" required>
+          <option *ngFor="let department of departments" [value]="department.id">{{ department.name }}</option>
+        </select>
+      </div>
+      <button type="submit">Submit</button>
+        </form>
+    </div>
+  </div>
+</div>
+  
+<!-- ----------------------------------------------------------------------------------------------------------------------- -->
